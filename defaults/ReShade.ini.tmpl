@@ -1,0 +1,27 @@
+; Written by WarpDeck. Removed on uninstall.
+[ADDON]
+; Add-on support is only active in the "with full add-on support" ReShade build.
+DisabledAddons=${disabled_addons}
+
+[GENERAL]
+EffectSearchPaths=.\reshade-shaders\Shaders\**
+TextureSearchPaths=.\reshade-shaders\Textures\**
+; Effects are off by default so the GPU budget goes to XPAR.
+PerformanceMode=1
+NoReloadOnInit=1
+SkipLoadingDisabledEffects=1
+PreprocessorDefinitions=
+
+[INPUT]
+; [VERIFY] Which key DroidDeck can send from the gamepad. Default: Home (36).
+KeyOverlay=${overlay_key},0,0,0
+GamepadNavigation=1
+
+[OVERLAY]
+TutorialProgress=4
+NoFontScaling=0
+
+[SCREENSHOT]
+SavePath=.\
+
+${xpar_section}

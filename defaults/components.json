@@ -1,0 +1,4 @@
+{
+  "_comment": "Optional SHA-256 pins per version, e.g. {\"reshade\": {\"6.5.1\": \"<sha256 of ReShade_Setup_6.5.1_Addon.exe>\"}}. Unpinned downloads are trust-on-first-use and their hash is recorded.",
+  "reshade": {}
+}

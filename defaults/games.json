@@ -1,0 +1,116 @@
+{
+  "_comment": "Seeded from XPAR v2.0.0 tested-games list. appid and exe_hint are [VERIFY]: confirm on the device before relying on them. tier 1 = test first, 4 = experimental.",
+  "games": {
+    "metro_2033_redux": {
+      "name": "Metro 2033 Redux",
+      "appid": 286690,
+      "exe_hint": "metro.exe",
+      "api": "dx11",
+      "tier": 1,
+      "notes": "Tick 'Force a borderless window' in XPAR, then restart the game."
+    },
+    "resident_evil_2": {
+      "name": "Resident Evil 2",
+      "appid": 883710,
+      "exe_hint": "re2.exe",
+      "api": "dx11",
+      "tier": 1,
+      "notes": "Works from picture; use borderless."
+    },
+    "re_requiem": {
+      "name": "Resident Evil Requiem",
+      "appid": null,
+      "exe_hint": null,
+      "api": "dx12",
+      "needs": ["REFramework"],
+      "fg": "fsr31",
+      "tier": 2,
+      "notes": "DRM crashes ReShade without REFramework. appid unknown: [VERIFY]."
+    },
+    "expedition_33": {
+      "name": "Clair Obscur: Expedition 33",
+      "appid": 1903340,
+      "exe_hint": "SandFall-Win64-Shipping.exe",
+      "api": "dx12",
+      "launch_flags": "-slforcetagging -slviewextension",
+      "tier": 3,
+      "notes": "Uses Streamline tagging; may fail on non-NVIDIA. XPAR support switches off when the game's code changes."
+    },
+    "cyberpunk_2077": {
+      "name": "Cyberpunk 2077",
+      "appid": 1091500,
+      "exe_hint": "Cyberpunk2077.exe",
+      "api": "dx12",
+      "fg": "fsr31",
+      "tier": 2
+    },
+    "dark_souls_remastered": {
+      "name": "Dark Souls: Remastered",
+      "appid": 570940,
+      "exe_hint": "DarkSoulsRemastered.exe",
+      "api": "dx11",
+      "tier": 1
+    },
+    "hi_fi_rush": {
+      "name": "Hi-Fi RUSH",
+      "appid": 1817230,
+      "exe_hint": "Hi-Fi-RUSH.exe",
+      "api": "dx12",
+      "tier": 1
+    },
+    "re4_remake": {
+      "name": "Resident Evil 4 (2023)",
+      "appid": 2050650,
+      "exe_hint": "re4.exe",
+      "api": "dx12",
+      "tier": 2,
+      "notes": "Built-in FSR 2."
+    },
+    "elden_ring": {
+      "name": "ELDEN RING",
+      "appid": 1245620,
+      "exe_hint": "eldenring.exe",
+      "api": "dx12",
+      "offline_only": true,
+      "tier": 2,
+      "notes": "Has Easy Anti-Cheat. Offline only, never online. WarpDeck does not disable anti-cheat."
+    },
+    "rdr2": {
+      "name": "Red Dead Redemption 2",
+      "appid": 1174180,
+      "exe_hint": "RDR2.exe",
+      "api": "dx12",
+      "disabled_addons": ["Generic Depth"],
+      "tier": 3,
+      "notes": "Generic Depth add-on is disabled (menu crash). Story mode only."
+    },
+    "skyrim_se": {
+      "name": "The Elder Scrolls V: Skyrim Special Edition",
+      "appid": 489830,
+      "exe_hint": "SkyrimSE.exe",
+      "api": "dx11",
+      "tier": 2,
+      "notes": "With Community Shaders FG, ReShade must be ReShade64.dll loaded by CS (pre-FG). Not automated yet."
+    },
+    "halo_mcc": {
+      "name": "Halo: The Master Chief Collection",
+      "appid": 976730,
+      "exe_hint": "MCC-Win64-Shipping.exe",
+      "api": "dx11",
+      "offline_only": true,
+      "tier": 4,
+      "notes": "Untested. Has Easy Anti-Cheat; offline campaign only."
+    }
+  },
+  "anticheat_markers": [
+    "EasyAntiCheat",
+    "EasyAntiCheat_EOS",
+    "BattlEye",
+    "BEService.exe",
+    "EasyAntiCheat_x64.dll",
+    "vgk.sys",
+    "xigncode",
+    "nProtect",
+    "mhyprot2.sys"
+  ]
+}

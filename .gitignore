@@ -1,0 +1,12 @@
+node_modules/
+dist/
+out/
+*.zip
+__pycache__/
+.pytest_cache/
+# never commit third-party binaries
+*.dll
+*.addon64
+*.addon
+*.exe
+cache/

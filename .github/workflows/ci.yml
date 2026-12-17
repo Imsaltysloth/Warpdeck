@@ -1,0 +1,30 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install pytest
+      - run: python -m pytest -q tests
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 9 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: pnpm install --no-frozen-lockfile
+      - run: pnpm run typecheck
+      - run: pnpm run build
+      - name: Package plugin zip
+        run: |
+          mkdir -p out/WarpDeck
+          cp -r dist main.py plugin.json package.json LICENSE README.md defaults py_modules out/WarpDeck/
+          find out -name '__pycache__' -prune -exec rm -rf {} +
+          cd out && zip -r WarpDeck.zip WarpDeck
+      - uses: actions/upload-artifact@v4
+        with: { name: WarpDeck, path: out/WarpDeck.zip }
