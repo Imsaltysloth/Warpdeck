@@ -13,7 +13,7 @@ It works alongside DroidDeck's FSR 4.1 NPU upscaler and the game's FSR 3.1 frame
 FSR 4.1 (NPU, DroidDeck) → FSR 3.1 FG or LSFG → XPAR warp → display
 ```
 
-> **Status: v0.1 scaffold, untested on the device.** Milestone M0 (does ReShade + XPAR load under FEX / Proton / Turnip at all?) hasn't been run yet. See [docs/M0-spike.md](docs/M0-spike.md) and the full brief in [docs/BRIEF.md](docs/BRIEF.md).
+> **Status: v0.1, early.** On an Odin 3, ReShade 6.9.0 (add-on build) loads in Metro 2033 Redux under FEX / Proton / Turnip, add-on support works, the Home key opens the menu, and Generic Depth finds the depth buffer. XPAR itself, and the plugin's own install flow, are not confirmed yet. See [docs/M0-spike.md](docs/M0-spike.md) and the brief in [docs/BRIEF.md](docs/BRIEF.md).
 
 ## What it does per game (DX11 / DX12, 64-bit)
 
@@ -26,7 +26,7 @@ FSR 4.1 (NPU, DroidDeck) → FSR 3.1 FG or LSFG → XPAR warp → display
 
 ## Install
 
-Not in the Decky store. Download `WarpDeck.zip` from the latest CI run (Actions → CI → artifacts) and install it through Decky's developer mode ("Install plugin from zip").
+Not in the Decky store. In Decky: Settings → General → turn on **Developer mode**, then Settings → Developer → **Install plugin from URL**, and paste the `WarpDeck.zip` link from the [latest release](https://github.com/Imsaltysloth/warpdeck/releases/latest).
 
 Then in the Quick Access panel: pick the game, tap **Download ReShade** and **Download XPAR** (each one asks you to accept a notice first), then **Install**.
 

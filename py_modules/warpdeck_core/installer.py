@@ -11,7 +11,7 @@ from .manifest import Manifest, Transaction, rollback
 from . import components as comp
 
 SUPPORTED_APIS = {"dx11", "dx12"}
-XPAR_SKIP = re.compile(r"(\.bat|\.ps1|\.cmd|^readme.*|^changelog.*|\.md)$", re.I)
+XPAR_SKIP = re.compile(r"(\.bat|\.ps1|\.cmd|\.md|^readme.*|^changelog.*|^license(\..*)?|^third_party_notices.*)$", re.I)
 
 # XPAR keeps its per-game settings in ReShade.ini under [FrameWarp].
 # Only keys confirmed in XPAR's README are written. The rest are [VERIFY]
@@ -43,7 +43,8 @@ def preflight(det: dict, profile: dict) -> list:
         errs.append(f"Game exe is {det.get('arch') or 'unknown'}; XPAR needs a 64-bit (x64) game.")
     api = det.get("api")
     if api == "vulkan":
-        errs.append("Vulkan games aren't supported yet (ReShade installs as a layer there, and XPAR needs DLSS).")
+        errs.append("Vulkan games aren't supported yet: ReShade installs as a Vulkan layer there, "
+                    "which may not load under Proton.")
     elif api == "dx9":
         errs.append("DirectX 9 games aren't supported (would need a wrapper such as dgVoodoo2).")
     elif api not in SUPPORTED_APIS:
@@ -109,9 +110,9 @@ def render_reshade_ini(template: str, profile: dict) -> str:
 def _xpar_files(xpar_dir: str) -> list:
     """(src, rel_dest) pairs.
 
-    [VERIFY] the release zip layout against install.ps1. Assumed: the .addon64 and
-    the presenter sit at the top level (or under one versioned "FrameWarp-x.y.z/"
-    folder, which is stripped); XPAR.addonfx goes to reshade-shaders/Shaders/.
+    Confirmed with FrameWarp-2.4.0.zip: one versioned "FrameWarp-x.y.z/" folder
+    (stripped) holding FrameWarp.addon64, FrameWarp/FrameWarpPresenter.exe and
+    XPAR.addonfx (goes to reshade-shaders/Shaders/).
     """
     entries = [e for e in os.listdir(xpar_dir) if not e.startswith(".")]
     root = xpar_dir

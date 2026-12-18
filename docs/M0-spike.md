@@ -30,3 +30,17 @@ Everything else depends on this. Stop and report if ReShade or XPAR won't load u
 | XPAR zip layout (top-level files / folders) | |
 | `[FrameWarp]` key names XPAR saves to ReShade.ini | |
 | Errors from XPAR re: GPU scheduling / Realtime priority under Wine | |
+
+## Results so far (Odin 3, 2026-12-18)
+
+| Item | Result |
+|---|---|
+| Steam library | `/mnt/droiddeck-sd/steamapps/` (SD card). Terminal runs as root in `/data/data/com.droiddeck.launcher/files/linuxfs` |
+| ReShade setup .exe opens as a zip | Yes (`unzip` warns about 156160 extra bytes, then extracts) |
+| ReShade 6.9.0 add-on build as `dxgi.dll` + `WINEDLLOVERRIDES="dxgi=n,b" %command%` | Loads. Banner shows; "No keyboard or mouse input available" clears once the game window is up |
+| Menu key | Home works |
+| Add-on support | Active (Generic Depth, Effect Runtime Sync listed) |
+| Depth | Generic Depth picks a 1277x718 D24S8 buffer |
+| Performance | ~75 fps in-game, CPU 59 °C / GPU 52 °C (86 °C CPU during logo/shader compile) |
+| XPAR zip layout (2.4.0) | `FrameWarp-2.4.0/` → `FrameWarp.addon64`, `FrameWarp/FrameWarpPresenter.exe`, `XPAR.addonfx`, scripts/docs |
+| XPAR loads / presenter starts under Wine | Not tested yet |

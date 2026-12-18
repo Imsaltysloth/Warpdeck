@@ -168,7 +168,7 @@ export function GamePanel({ appid }: { appid: number }) {
   const warnings: string[] = [];
   if (det.anticheat.length) warnings.push(`Anti-cheat: ${det.anticheat.slice(0, 2).join(", ")}${known?.offline_only ? " (offline only)" : " — install blocked"}`);
   if (!known) warnings.push("Unknown game: not on XPAR's tested list.");
-  if (det.api === "vulkan") warnings.push(det.has_dlss ? "Vulkan: not supported in this version." : "Vulkan without DLSS: unsupported by XPAR.");
+  if (det.api === "vulkan") warnings.push("Vulkan: not supported in this version (ReShade's Vulkan layer may not load under Proton).");
   if (det.api === "dx9") warnings.push("DirectX 9: not supported.");
   if (det.arch && det.arch !== "x64") warnings.push(`${det.arch} exe: XPAR needs 64-bit.`);
   if (!det.exe_path) warnings.push("Main .exe not found.");

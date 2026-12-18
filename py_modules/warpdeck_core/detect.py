@@ -6,9 +6,11 @@ import re
 import struct
 from typing import Iterable, Optional
 
-# [VERIFY] Where DroidDeck keeps Steam. These are guesses; the first one that
-# exists wins. Users can add their own in settings ("steam_roots").
+# Where DroidDeck keeps Steam. Every one that exists is scanned (plus any in
+# settings "steam_roots"). Confirmed on an Odin 3: SD-card library at
+# /mnt/droiddeck-sd/steamapps. The rest are guesses.
 DEFAULT_STEAM_ROOT_CANDIDATES = [
+    "/mnt/droiddeck-sd",
     "~/.local/share/Steam",
     "~/.steam/steam",
     "~/Steam",

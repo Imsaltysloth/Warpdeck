@@ -66,19 +66,22 @@ def env(tmp_path):
     rs = cache / "reshade" / "6.5.1"
     rs.mkdir(parents=True)
     (rs / "ReShade64.dll").write_bytes(b"reshade")
-    xp = cache / "xpar" / "v2.0.0"
-    (xp / "FrameWarp").mkdir(parents=True)
-    (xp / "FrameWarp.addon64").write_bytes(b"addon")
-    (xp / "FrameWarp" / "presenter.exe").write_bytes(b"presenter")
-    (xp / "XPAR.addonfx").write_bytes(b"fx")
-    (xp / "install.bat").write_bytes(b"@echo off")
+    # mirrors the real FrameWarp-2.4.0.zip layout
+    xp = cache / "xpar" / "v2.4.0"
+    xr = xp / "FrameWarp-2.4.0"
+    (xr / "FrameWarp").mkdir(parents=True)
+    (xr / "FrameWarp.addon64").write_bytes(b"addon")
+    (xr / "FrameWarp" / "FrameWarpPresenter.exe").write_bytes(b"presenter")
+    (xr / "XPAR.addonfx").write_bytes(b"fx")
+    for junk in ("install.bat", "install.ps1", "uninstall.bat", "LICENSE", "README.md", "CHANGELOG.md", "THIRD_PARTY_NOTICES.md"):
+        (xr / junk).write_bytes(b"x")
     import json
     db = json.load(open(os.path.join(ROOT, "defaults", "games.json")))
     return {
         "steam": str(steam), "game": str(game), "db": db, "mirror": str(tmp_path / "manifests"),
         "components": {
             "reshade": {"name": "reshade", "version": "6.5.1", "dir": str(rs)},
-            "xpar": {"name": "xpar", "version": "v2.0.0", "dir": str(xp)},
+            "xpar": {"name": "xpar", "version": "v2.4.0", "dir": str(xp)},
         },
     }
 
@@ -100,9 +103,10 @@ def test_install_uninstall_roundtrip(env):
     g = env["game"]
     assert open(os.path.join(g, "dxgi.dll"), "rb").read() == b"reshade"
     assert os.path.isfile(os.path.join(g, "FrameWarp.addon64"))
-    assert os.path.isfile(os.path.join(g, "FrameWarp", "presenter.exe"))
+    assert os.path.isfile(os.path.join(g, "FrameWarp", "FrameWarpPresenter.exe"))
     assert os.path.isfile(os.path.join(g, "reshade-shaders", "Shaders", "XPAR.addonfx"))
-    assert not os.path.exists(os.path.join(g, "install.bat"))
+    for junk in ("install.bat", "LICENSE", "README.md", "FrameWarp-2.4.0"):
+        assert not os.path.exists(os.path.join(g, junk))
     assert "ShowAllSettings=1" in open(os.path.join(g, "ReShade.ini")).read()
 
     # simulate runtime output

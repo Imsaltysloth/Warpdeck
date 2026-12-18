@@ -23,7 +23,7 @@ jobs:
       - name: Package plugin zip
         run: |
           mkdir -p out/WarpDeck
-          cp -r dist main.py plugin.json package.json LICENSE README.md defaults py_modules out/WarpDeck/
+          rm -f dist/*.map; cp -r dist main.py plugin.json package.json LICENSE README.md defaults py_modules out/WarpDeck/
           find out -name '__pycache__' -prune -exec rm -rf {} +
           cd out && zip -r WarpDeck.zip WarpDeck
       - uses: actions/upload-artifact@v4
