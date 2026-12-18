@@ -26,7 +26,11 @@ FSR 4.1 (NPU, DroidDeck) → FSR 3.1 FG or LSFG → XPAR warp → display
 
 ## Install
 
-Not in the Decky store. In Decky: Settings → General → turn on **Developer mode**, then Settings → Developer → **Install plugin from URL**, and paste the `WarpDeck.zip` link from the [latest release](https://github.com/Imsaltysloth/warpdeck/releases/latest).
+Not in the Decky store. In Decky: Settings → General → turn on **Developer mode**, then Settings → Developer → **Install plugin from URL**, and paste:
+
+```
+https://raw.githubusercontent.com/Imsaltysloth/Warpdeck/main/builds/WarpDeck.zip
+```
 
 Then in the Quick Access panel: pick the game, tap **Download ReShade** and **Download XPAR** (each one asks you to accept a notice first), then **Install**.
 
